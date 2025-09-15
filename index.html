@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gali-Business | Gestion des Employés</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> </head>
+<body>
+
+    <div id="rhNameModal" class="modal">
+        <div class="modal-content">
+            <h2>Bienvenue chez Gali-Business !</h2>
+            <p>Veuillez entrer votre nom de Responsable RH pour commencer :</p>
+            <input type="text" id="rhNameInput" placeholder="Votre nom complet" required>
+            <button id="saveRhNameBtn" class="btn primary-btn">Enregistrer</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-left">
+                <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+                <h1 class="app-title">Gali-Business</h1>
+            </div>
+            <div class="header-right">
+                <span id="currentDateTime" class="datetime-display"></span>
+                <span id="rhNameDisplay" class="rh-name-display"></span>
+                <img src="assets/img/profile-placeholder.jpg" alt="Photo de profil" class="employee-Photo-thumbnail">
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Tableau de Bord</a></li>
+                        <li><a href="#" class="nav-link" data-section="add-employee"><i class="fas fa-user-plus"></i> Ajouter un Employé</a></li>
+                        <li><a href="#" class="nav-link" data-section="employee-list"><i class="fas fa-users"></i> Liste des Employés</a></li>
+                        <li><a href="#" class="nav-link" data-section="carte-service"><i class="fas fa-id-card"></i> Carte de Service</a></li>
+                        <li><a href="#" class="nav-link" data-section="horaire"><i class="fas fa-clock"></i> Horaire</a></li>
+                        <li><a href="#" class="nav-link" data-section="statistics"><i class="fas fa-chart-pie"></i> Statistiques</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main class="app-main-content">
+
+                <section id="dashboard" class="content-section active">
+                    <h2 class="section-title">Tableau de Bord</h2>
+
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h2>Bienvenue sur votre tableau de bord RH !</h2>
+                            <p>Gérez et suivez facilement toutes les informations de vos employés.</p>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-box">
+                                <h3>Total Employés</h3>
+                                <p id="dashboardTotalEmployees" class="stat-number">0</p>
+                            </div>
+                            <div class="stat-box">
+                                <h3>Employés Actifs</h3>
+                                <p id="dashboardActiveEmployees" class="stat-number">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card dashboard-quick-access">
+                        <h3>Accès Rapide</h3>
+                        <div class="quick-access-grid">
+                            <button id="ctaAddEmployee" class="quick-access-btn"><i class="fas fa-user-plus"></i> Ajouter un Nouvel Employé</button>
+                            <button class="quick-access-btn nav-link" data-section="employee-list"><i class="fas fa-users"></i> Voir la Liste Complète</button>
+                            <button id="dashboardPrintList" class="quick-access-btn"><i class="fas fa-print"></i> Imprimer la Liste</button>
+                            <button class="quick-access-btn nav-link" data-section="statistics"><i class="fas fa-chart-pie"></i> Voir les Statistiques</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="add-employee" class="content-section">
+                    <h2 class="section-title">Ajouter / Modifier un Employé</h2>
+
+                    <button id="showFormBtn" class="btn primary-btn mb-4"><i class="fas fa-folder-open"></i> Ouvrir le Formulaire d'Employé</button>
+
+                    <div id="employeeFormModal" class="modal">
+                        <div class="modal-content">
+                            <span class="close-button">&times;</span>
+                            <h2 id="modalFormTitle">Ajouter un Nouvel Employé</h2>
+                            <form id="employeeForm" class="employee-form">
+                                <div class="form-group">
+                                    <label for="nom">Nom Complet:</label>
+                                    <input type="text" id="nom" name="nom" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dateNaissance">Date de Naissance:</label>
+                                    <input type="date" id="dateNaissance" name="dateNaissance" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sexe">Sexe:</label>
+                                    <select id="sexe" name="sexe" required>
+                                        <option value="">Sélectionner</option>
+                                        <option value="Masculin">Masculin</option>
+                                        <option value="Féminin">Féminin</option>
+                                        <option value="Autre">Autre</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tel">Téléphone:</label>
+                                    <input type="tel" id="tel" name="tel" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adresse">Adresse:</label>
+                                    <input type="text" id="adresse" name="adresse" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">E-mail:</label>
+                                    <input type="email" id="email" name="email">
+                                </div>
+                                <div class="form-group">
+                                    <label for="dateRecrutement">Date de Recrutement:</label>
+                                    <input type="date" id="dateRecrutement" name="dateRecrutement" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="secteurTravail">Secteur / Poste:</label>
+                                    <input type="text" id="secteurTravail" name="secteurTravail" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="numeroCarte">Numéro de Carte:</label>
+                                    <input type="text" id="numeroCarte" name="numeroCarte" readonly>
+                                    <small class="form-text-muted">Généré automatiquement</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="codeService">Code Service:</label>
+                                    <input type="text" id="codeService" name="codeService" readonly value="GB000">
+                                    <small class="form-text-muted">Code Gali-Business par défaut</small>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dateExpiration">Date d'Expiration:</label>
+                                    <input type="date" id="dateExpiration" name="dateExpiration" readonly>
+                                    <small class="form-text-muted">Calculée (2 ans après recrutement)</small>
+                                </div>
+                                <div class="form-group file-upload-group">
+                                    <label for="photo">Photo de l'Employé:</label>
+                                    <input type="file" id="photo" name="photo" accept="image/*">
+                                    <img id="photoPreview" src="#" alt="Aperçu Photo" class="photo-preview-thumbnail" style="display: none;">
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn primary-btn"><i class="fas fa-save"></i> Enregistrer</button>
+                                    <button type="button" id="cancelFormBtn" class="btn secondary-btn"><i class="fas fa-times-circle"></i> Annuler</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="employee-list" class="content-section">
+                    <h2 class="section-title">Liste des Employés</h2>
+
+                    <div class="card">
+                        <div class="table-controls">
+                            <input type="text" id="employeeSearchInput" class="search-input" placeholder="Rechercher un employé...">
+                            <button id="printListBtn" class="btn print-btn"><i class="fas fa-print"></i> Imprimer la Liste</button>
+                        </div>
+
+                        <div class="table-container">
+                            <table id="employeeTable" class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>N°</th>
+                                        <th>Photo</th>
+                                        <th>Nom Complet</th>
+                                        <th>Date Naissance</th>
+                                        <th>Âge</th>
+                                        <th>Sexe</th>
+                                        <th>Téléphone</th>
+                                        <th>E-mail</th>
+                                        <th>N° Carte</th>
+                                        <th>Code Service</th>
+                                        <th>Secteur / Poste</th>
+                                        <th>Date Recrutement</th>
+                                        <th>Date Expiration</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="carte-service" class="content-section">
+                    <h2 class="section-title">Générer une Carte de Service</h2>
+
+                    <div class="card">
+                        <label for="employeeSelectForCard">Sélectionner un employé :</label>
+                        <select id="employeeSelectForCard" class="form-select">
+                            <option value="">-- Sélectionner un employé --</option>
+                        </select>
+                        <button id="generateCardBtn" class="btn primary-btn mt-3"><i class="fas fa-id-card"></i> Générer la Carte</button>
+                    </div>
+
+                    <div class="card-preview-container mt-4">
+                        <h3>Aperçu de la Carte :</h3>
+                        <div id="serviceCard" class="service-card" style="display: none;">
+                            <div class="card-face card-front">
+                                <div class="card-header-row">
+                                    <div class="card-flag-and-republic">
+                                        <div class="flag-congo"></div>
+                                        <div class="republic-text">
+                                            <p>REPUBLIQUE DU CONGO</p>
+                                            <p class="small-text">Unité • Travail • Progrès</p>
+                                        </div>
+                                    </div>
+                                    <div class="card-photo-frame">
+                                        <img id="cardPhotoFront" src="https://via.placeholder.com/90/cccccc/ffffff?text=Photo" alt="Photo Employé" class="card-employee-photo">
+                                    </div>
+                                </div>
+                                <div class="card-main-content-front">
+                                    <p class="card-title">CARTE DE SERVICE</p>
+                                    <div class="card-details-front">
+                                        <p class="card-info-item"><strong>Code Service:</strong> <span id="cardCodeService"></span></p>
+                                        <p class="card-info-item"><strong>Nom Complet:</strong> <span id="cardNomComplet"></span></p>
+                                        <p class="card-info-item"><strong>Poste:</strong> <span id="cardPoste"></span></p>
+                                        <p class="card-info-item"><strong>Secteur Travail:</strong> <span id="cardSecteurTravail"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-face card-back">
+                                <div class="card-back-header">
+                                    <h4 class="galibusiness-logo">Gali-Business</h4>
+                                    <p class="galibusiness-contact">E-mail: baloki.Idriss@gmail.Com</p>
+                                </div>
+                                <div class="card-details-back">
+                                    <p class="card-info-item"><strong>Date Recrutement:</strong> <span id="cardDateRecrutement"></span></p>
+                                    <p class="card-info-item"><strong>Date Expiration:</strong> <span id="cardDateExpiration"></span></p>
+                                    <p class="card-info-item"><strong>E-mail Employé:</strong> <span id="cardEmail"></span></p>
+                                    <p class="card-info-item"><strong>N° Carte:</strong> <span id="cardNumeroCarte"></span></p>
+                                    <p class="card-info-item"><strong>Tél:</strong> <span id="cardTel"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <button id="printCardBtn" class="btn print-btn mt-3" style="display: none;"><i class="fas fa-print"></i> Imprimer la Carte</button>
+                    </div>
+                </section>
+
+                <section id="horaire" class="content-section">
+                    <h2 class="section-title">Générer l'Horaire de l'Employé</h2>
+
+                    <div class="card">
+                        <label for="employeeSelectForHoraire">Sélectionner un employé :</label>
+                        <select id="employeeSelectForHoraire" class="form-select">
+                            <option value="">-- Sélectionner un employé --</option>
+                        </select>
+                        <button id="generateHoraireBtn" class="btn primary-btn mt-3"><i class="fas fa-clock"></i> Générer l'Horaire</button>
+                    </div>
+
+                    <div class="horaire-preview-container mt-4">
+                        <h3>Aperçu de l'Horaire :</h3>
+                        <div id="horaireRecu" class="horaire-recu" style="display: none;">
+                            <div class="horaire-header">
+                                <h2 class="horaire-title">Gali-Business</h2>
+                                <p><strong>Responsable RH:</strong> <span id="horaireRhName"></span></p>
+                                <p><strong>Employé:</strong> <span id="horaireEmployeeName"></span></p>
+                            </div>
+                            <div class="horaire-body">
+                                <h4>Horaire de Travail Standard:</h4>
+                                <ul>
+                                    <li><strong>Lundi à Vendredi:</strong> 8h00 - 17h00 et 19h00 - 07h00</li>
+                                    <li><strong>Samedi:</strong> Service minimum</li>
+                                    <li><strong>Dimanche:</strong> Repos</li>
+                                </ul>
+                            </div>
+                            <div class="horaire-footer">
+                                <p>Date d'impression: <span id="horairePrintDate"></span></p>
+                            </div>
+                        </div>
+                        <button id="printHoraireBtn" class="btn print-btn mt-3" style="display: none;"><i class="fas fa-print"></i> Imprimer l'Horaire</button>
+                    </div>
+                </section>
+
+                <section id="statistics" class="content-section">
+                    <h2 class="section-title">Statistiques des Employés</h2>
+
+                    <div class="statistics-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-users stat-icon"></i>
+                            <h3>Total des Employés</h3>
+                            <p><strong id="totalEmployeesCount">0</strong></p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-hourglass-half stat-icon"></i>
+                            <h3>Âge Moyen</h3>
+                            <p><strong id="averageAge">0</strong> ans</p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-briefcase stat-icon"></i>
+                            <h3>Ancienneté Moyenne</h3>
+                            <p><strong id="averageTenure">0</strong> ans</p>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-venus-mars stat-icon"></i>
+                            <h3>Répartition par Sexe</h3>
+                            <ul>
+                                <li>Masculin: <strong id="maleCount">0</strong></li>
+                                <li>Féminin: <strong id="femaleCount">0</strong></li>
+                                <li>Autre: <strong id="otherGenderCount">0</strong></li>
+                            </ul>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-building stat-icon"></i>
+                            <h3>Répartition par Secteur / Poste</h3>
+                            <ul id="sectorStats">
+                                <li>Aucune donnée.</li>
+                            </ul>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-birthday-cake stat-icon"></i>
+                            <h3>Prochains Anniversaires</h3>
+                            <ul id="upcomingBirthdays">
+                                <li>Aucun anniversaire prochain.</li>
+                            </ul>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-user-tie stat-icon"></i>
+                            <h3>Recrutements Récents</h3>
+                            <ul id="recentHires">
+                                <li>Aucun recrutement récent.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script> </body>
+</html>
